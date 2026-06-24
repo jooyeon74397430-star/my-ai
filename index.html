@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>지렁이 러시</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="arena" aria-label="지렁이 러시">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <div>
+              <strong>지렁이 러시</strong>
+              <small id="modeLabel">네온 정원</small>
+            </div>
+          </div>
+
+          <div class="stats" aria-label="게임 상태">
+            <div class="stat-tile">
+              <span>점수</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span>최고</span>
+              <strong id="bestValue">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span>스테이지</span>
+              <strong id="levelValue">1</strong>
+            </div>
+            <div class="stat-tile combo-tile">
+              <span>콤보</span>
+              <strong id="comboValue">x0</strong>
+            </div>
+          </div>
+
+          <nav class="toolbar" aria-label="게임 도구">
+            <button id="soundButton" class="icon-button" type="button" title="소리" aria-label="소리">♪</button>
+            <button id="pauseButton" class="icon-button" type="button" title="일시정지" aria-label="일시정지">Ⅱ</button>
+            <button id="restartButton" class="icon-button" type="button" title="다시 시작" aria-label="다시 시작">↻</button>
+          </nav>
+        </header>
+
+        <section class="playfield">
+          <canvas id="gameCanvas" aria-label="지렁이 게임 화면"></canvas>
+          <div class="scanline" aria-hidden="true"></div>
+
+          <div id="messageOverlay" class="overlay">
+            <div class="overlay-panel">
+              <span class="overlay-kicker">Arcade garden</span>
+              <h1 id="overlayTitle">지렁이 러시</h1>
+              <p id="overlayText">먹이를 잇고, 콤보를 키우고, 스테이지를 찢어봐.</p>
+              <button id="startButton" class="primary-button" type="button">시작</button>
+            </div>
+          </div>
+
+          <div id="perkOverlay" class="overlay hidden">
+            <div class="overlay-panel perk-panel">
+              <span class="overlay-kicker">Bonus pick</span>
+              <h2>보너스 선택</h2>
+              <div id="perkChoices" class="perk-choices"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="statusbar">
+          <div class="mission-strip">
+            <div class="mission-row">
+              <span>미션</span>
+              <strong id="missionText">준비 중</strong>
+            </div>
+            <div class="mission-track" aria-hidden="true">
+              <span id="missionBar"></span>
+            </div>
+          </div>
+          <div id="effectsRow" class="effects-row" aria-label="활성 효과"></div>
+        </footer>
+
+        <div class="mobile-controls" aria-label="방향 조작">
+          <button class="pad-button pad-up" type="button" data-dir="up" title="위" aria-label="위">▲</button>
+          <button class="pad-button pad-left" type="button" data-dir="left" title="왼쪽" aria-label="왼쪽">◀</button>
+          <button class="pad-button pad-right" type="button" data-dir="right" title="오른쪽" aria-label="오른쪽">▶</button>
+          <button class="pad-button pad-down" type="button" data-dir="down" title="아래" aria-label="아래">▼</button>
+        </div>
+
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
